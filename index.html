@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud de Alquiler | Century 21 Nova</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root {
+  --ink: #111; --paper: #fbfaf7; --gold: #beaf87; --gold-deep: #6f5a1c; --soft: #5b5850; --err: #b3261e;
+  --cond: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Barlow", Arial, Helvetica, sans-serif;
+  --legal: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+.top { background: var(--ink); color: var(--gold); padding: 18px max(16px, env(safe-area-inset-left, 0px)) 16px; }
+.top div { max-width: 820px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.top b { font-family: var(--cond); font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+.top span { font-family: var(--cond); font-weight: 500; font-size: 20px; letter-spacing: .3em; text-transform: uppercase; color: #fff; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro { border-left: 8px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 26px; }
+.intro h1 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 7vw, 44px); line-height: 1; margin: 0 0 10px; }
+.intro p { margin: 0; color: var(--soft); max-width: 62ch; }
+.intro mark { background: #f1ecdd; color: var(--ink); padding: 0 4px; }
+.contract { background: #fff; border: 2px solid var(--ink); padding: clamp(18px, 5vw, 44px); font-family: var(--legal); font-size: 16px; line-height: 1.6; }
+.contract > h2 { font-family: var(--cond); font-weight: 700; font-size: clamp(22px, 5vw, 28px); letter-spacing: .04em; text-align: center; text-transform: uppercase; margin: 0 0 4px; line-height: 1.15; }
+.fmeta { text-align: center; color: var(--soft); font-family: var(--body); font-size: 15px; margin: 0 0 22px; }
+.fmeta input { width: 9em; text-align: center; }
+h3.sec { font-family: var(--cond); font-weight: 700; font-size: 21px; letter-spacing: .1em; text-transform: uppercase; margin: 26px 0 12px; padding: 6px 0 6px 12px; border-left: 6px solid var(--gold); background: #f6f1e2; break-after: avoid; }
+.frow { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 0 0 10px; break-inside: avoid; }
+.f { display: flex; flex-direction: column; min-width: 0; }
+.f.grow { flex: 1 1 220px; }
+.lbl { font-family: var(--cond); font-weight: 600; letter-spacing: .08em; font-size: 14px; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+input.b, textarea.b { font: inherit; font-family: var(--body); font-weight: 500; font-size: 15.5px; color: var(--gold-deep); background: #f6f1e2; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 3px 5px; width: 100%; min-width: 0; }
+input.b::placeholder, textarea.b::placeholder { color: #a79f86; font-weight: 400; }
+input.b:focus, textarea.b:focus { outline: 0; background: #ebe2c2; box-shadow: 0 3px 0 var(--gold); }
+input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe9e7; }
+input.b:read-only { color: var(--ink); font-weight: 600; background: #f1ecdd; }
+.w4 { width: 5.5em; } .w8 { width: 10em; } .w12 { width: 14em; } .w16 { width: 18em; } .w24 { width: 26em; }
+.wf { flex: 1 1 200px; }
+.sub { font-family: var(--cond); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 16px; margin: 14px 0 8px; color: var(--ink); break-after: avoid; }
+.pillrow { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.pillrow label { font-family: var(--cond); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 16px; border: 2px solid var(--ink); padding: 6px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.pillrow input { accent-color: #111; width: 17px; height: 17px; margin: 0; }
+.pillrow label:has(input:checked) { background: var(--ink); color: var(--gold); }
+.ref { display: grid; grid-template-columns: 1fr minmax(140px, 200px); gap: 6px 14px; margin: 0 0 10px; break-inside: avoid; }
+.ref .lbl { grid-column: 1 / -1; }
+.dinero { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; break-inside: avoid; }
+.dinero .n { font-family: var(--cond); font-weight: 600; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; flex: 1; }
+.dinero .gs { font-family: var(--cond); font-weight: 700; font-size: 16px; }
+.dinero input { width: 15em; }
+.total { border-top: 2px solid var(--ink); margin-top: 10px; padding-top: 10px; }
+.total .n { font-weight: 700; font-size: 18px; }
+.total input { font-weight: 700; }
+.obs { border: 2px solid var(--ink); background: #fbf8ee; padding: 12px 14px; font-family: var(--body); font-weight: 600; font-size: 15px; margin: 0 0 14px; }
+.doclist { margin: 0 0 16px; padding: 0; list-style: none; break-inside: avoid; }
+.doclist li { margin: 0; }
+.doclist .lbl { margin-bottom: 0; }
+.doclist label { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); font-size: 15.5px; padding: 6px 0; cursor: pointer; }
+.doclist input[type=checkbox] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #111; flex: none; }
+.dj { margin-top: 22px; border: 2px solid var(--ink); padding: 16px 18px 14px; background: #fbf8ee; font-family: var(--legal); break-inside: avoid; }
+.dj h4 { font-family: var(--cond); font-size: 19px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+.dj p { margin: 0 0 10px; }
+.dj label.ck { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); font-weight: 600; font-size: 16px; cursor: pointer; margin: 0; }
+.dj input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #111; flex: none; }
+.dj.bad { border-color: var(--err); }
+.sign { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: center; }
+.sgn { display: grid; align-content: end; gap: 0; }
+.sgn .cap { border-top: 2px solid var(--ink); padding-top: 6px; line-height: 1.3; font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.sgn .cap small { display: block; font-family: var(--body); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--soft); font-size: 14px; }
+.sgn .pend { height: 150px; display: flex; align-items: end; justify-content: center; color: #8a8576; font-style: italic; padding-bottom: 6px; }
+canvas.pad { width: 100%; height: 150px; background: #fbf8ee; border: 1px dashed #8a8576; touch-action: none; cursor: crosshair; display: block; }
+canvas.pad.padbad { border-color: var(--err); border-style: solid; }
+.lnk { background: none; border: 0; color: var(--gold-deep); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; padding: 4px 0 8px; justify-self: end; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.go .btn { flex: 1 1 240px; }
+.err { color: var(--err); font-weight: 600; font-family: var(--body); font-size: 15px; margin: 12px 0 0; }
+.err:empty { display: none; }
+.btn { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 0; padding: 14px 22px; border: 2px solid var(--ink); text-decoration: none; text-align: center; display: inline-block; line-height: 1.1; background: transparent; color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--gold); }
+.btn.primary:hover { background: var(--gold); color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.btn:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+.foot { color: var(--soft); font-size: 14px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--ink); }
+[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .sign, .ref { grid-template-columns: 1fr; }
+  .ref .f:last-child { grid-column: 1; }
+  .w24, .w16, .w12 { width: 100%; }
+  .dinero { flex-wrap: wrap; }
+}
+@media print {
+  @page { size: letter; margin: 12mm; }
+  html, body { background: #fff; }
+  .top, .intro, .go, .foot, .err, .pillrow, .lnk { display: none !important; }
+  .wrap { padding: 0; max-width: none; }
+  .contract { border: 0; padding: 0; font-size: 11.5pt; line-height: 1.5; }
+  .fmeta { margin-bottom: 10px; }
+  h3.sec { background: transparent; padding-left: 0; margin: 14px 0 8px; font-size: 14pt; }
+  input.b, textarea.b { background: transparent; color: #000; border-bottom: 1px solid #000; font-size: 11.5pt; padding: 1px 2px; }
+  input.b::placeholder, textarea.b::placeholder { color: transparent; }
+  input.b:read-only { background: transparent; color: #000; font-weight: 700; }
+  input.b[aria-invalid="true"] { background: transparent; color: #000; border-bottom-color: #000; }
+  .dinero.total input { border-top: 0; }
+  input.b:read-only { color: #000; font-weight: 700; }
+  .lbl { color: #333; font-size: 9.5pt; }
+  .dj { border: 1px solid #000; background: transparent; padding: 10px 12px; }
+  .dj.bad { border-color: #000; }
+  canvas.pad { border: 0; border-bottom: 1px solid #000; background: transparent; }
+  .doclist label { padding: 2px 0; }
+  .doclist input[type=checkbox], .dj input[type=checkbox] { width: 13px; height: 13px; }
+  .frow, .ref, .dinero, .dj, .sign, .doclist { break-inside: avoid; }
+  h3.sec { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div><b>Century 21</b><span>Nova</span></div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Solicitud de alquiler</h1>
+    <p>Complete los <mark>campos</mark>, firme en pantalla al final y presione <b>Imprimir / Guardar PDF</b>. En el diálogo de impresión elija <b>Guardar como PDF</b>. Los datos se guardan automáticamente en este dispositivo.</p>
+  </section>
+
+  <form id="f" novalidate autocomplete="on">
+  <article class="contract" id="doc">
+    <h2>Solicitud de alquiler</h2>
+    <p class="fmeta">Fecha: <input class="b" id="fecha" aria-label="Fecha de la solicitud" autocomplete="off"></p>
+
+    <h3 class="sec">Inmueble</h3>
+    <div class="frow">
+      <div class="f w12"><label class="lbl" for="in_tipo">Tipo de propiedad</label><input class="b" id="in_tipo" placeholder="casa, depto, local…" autocomplete="off"></div>
+      <div class="f w12"><label class="lbl" for="in_destino">Destino</label><input class="b" id="in_destino" placeholder="vivienda, comercial…" autocomplete="off"></div>
+      <div class="f grow"><label class="lbl" for="in_dir">Dirección</label><input class="b" id="in_dir" placeholder="calle y número" autocomplete="street-address"></div>
+      <div class="f w12"><label class="lbl" for="in_barrio">Barrio</label><input class="b" id="in_barrio"></div>
+      <div class="f w12"><label class="lbl" for="in_precio">Precio mensual (Gs.)</label><input class="b" id="in_precio" inputmode="numeric" placeholder="0"></div>
+    </div>
+
+    <h3 class="sec">Datos del/a locatario/a</h3>
+    <div class="pillrow" role="radiogroup" aria-label="Tipo de persona">
+      <label><input type="radio" name="tipop" value="fisica" checked> Persona física</label>
+      <label><input type="radio" name="tipop" value="juridica"> Persona jurídica</label>
+    </div>
+
+    <div id="pfisica">
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pf_nombre">Nombre y apellido</label><input class="b" id="pf_nombre" autocomplete="name"></div>
+        <div class="f w8"><label class="lbl" for="pf_ci">C.I. N°</label><input class="b" id="pf_ci" inputmode="numeric"></div>
+        <div class="f w8"><label class="lbl" for="pf_nac">Nacionalidad</label><input class="b" id="pf_nac"></div>
+        <div class="f w8"><label class="lbl" for="pf_estado">Estado civil</label><input class="b" id="pf_estado"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pf_dom">Domicilio particular</label><input class="b" id="pf_dom" autocomplete="street-address"></div>
+        <div class="f w4"><label class="lbl" for="pf_num">N°</label><input class="b" id="pf_num" inputmode="numeric"></div>
+        <div class="f w12"><label class="lbl" for="pf_barrio">Barrio</label><input class="b" id="pf_barrio"></div>
+        <div class="f w8"><label class="lbl" for="pf_tel">Teléfono</label><input class="b" id="pf_tel" inputmode="tel" autocomplete="tel"></div>
+        <div class="f w8"><label class="lbl" for="pf_cel">Celular</label><input class="b" id="pf_cel" inputmode="tel" autocomplete="tel"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pf_act">Actividad o empleo</label><input class="b" id="pf_act"></div>
+        <div class="f w16"><label class="lbl" for="pf_emp">Empresa</label><input class="b" id="pf_emp" autocomplete="organization"></div>
+        <div class="f w12"><label class="lbl" for="pf_cargo">Cargo</label><input class="b" id="pf_cargo"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pf_ub">Ubicación del trabajo</label><input class="b" id="pf_ub"></div>
+        <div class="f w8"><label class="lbl" for="pf_ubtel">Teléfono del trabajo</label><input class="b" id="pf_ubtel" inputmode="tel"></div>
+        <div class="f w12"><label class="lbl" for="pf_ing">Ingresos mensuales (Gs.)</label><input class="b" id="pf_ing" inputmode="numeric"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pf_conyuge">Cónyuge</label><input class="b" id="pf_conyuge"></div>
+        <div class="f w12"><label class="lbl" for="pf_conyuge_ci">C.I. N° del cónyuge</label><input class="b" id="pf_conyuge_ci" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div id="pjuridica" hidden>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pj_rz">Razón social o denominación</label><input class="b" id="pj_rz" autocomplete="organization"></div>
+        <div class="f w12"><label class="lbl" for="pj_ruc">R.U.C. N°</label><input class="b" id="pj_ruc"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pj_dir">Dirección</label><input class="b" id="pj_dir" autocomplete="street-address"></div>
+        <div class="f w12"><label class="lbl" for="pj_barrio">Barrio</label><input class="b" id="pj_barrio"></div>
+        <div class="f w8"><label class="lbl" for="pj_tel">Teléfono</label><input class="b" id="pj_tel" inputmode="tel"></div>
+        <div class="f w8"><label class="lbl" for="pj_cel">Celular</label><input class="b" id="pj_cel" inputmode="tel"></div>
+      </div>
+      <div class="frow">
+        <div class="f w16"><label class="lbl" for="pj_ing">Ingresos mensuales (Gs.)</label><input class="b" id="pj_ing" inputmode="numeric"></div>
+      </div>
+      <p class="sub">Representante legal</p>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pj_rep">Nombre y apellido</label><input class="b" id="pj_rep" autocomplete="name"></div>
+        <div class="f w8"><label class="lbl" for="pj_rep_ci">C.I. N°</label><input class="b" id="pj_rep_ci" inputmode="numeric"></div>
+        <div class="f w12"><label class="lbl" for="pj_rep_cargo">Cargo</label><input class="b" id="pj_rep_cargo"></div>
+      </div>
+      <div class="frow">
+        <div class="f grow"><label class="lbl" for="pj_rep_dir">Dirección</label><input class="b" id="pj_rep_dir"></div>
+        <div class="f w8"><label class="lbl" for="pj_rep_tel">Teléfono</label><input class="b" id="pj_rep_tel" inputmode="tel"></div>
+        <div class="f w8"><label class="lbl" for="pj_rep_cel">Celular</label><input class="b" id="pj_rep_cel" inputmode="tel"></div>
+      </div>
+    </div>
+
+    <h3 class="sec">Referencias del/a locatario/a</h3>
+    <p class="sub">Comerciales</p>
+    <div class="ref"><span class="lbl">Referencia comercial 1</span><div class="f"><label class="lbl" for="refc1">Nombre o empresa</label><input class="b" id="refc1"></div><div class="f"><label class="lbl" for="refc1tel">Teléfono</label><input class="b" id="refc1tel" inputmode="tel"></div></div>
+    <div class="ref"><span class="lbl">Referencia comercial 2</span><div class="f"><label class="lbl" for="refc2">Nombre o empresa</label><input class="b" id="refc2"></div><div class="f"><label class="lbl" for="refc2tel">Teléfono</label><input class="b" id="refc2tel" inputmode="tel"></div></div>
+    <p class="sub">Personales</p>
+    <div class="ref"><span class="lbl">Referencia personal 1</span><div class="f"><label class="lbl" for="refp1">Nombre y apellido</label><input class="b" id="refp1"></div><div class="f"><label class="lbl" for="refp1tel">Teléfono</label><input class="b" id="refp1tel" inputmode="tel"></div></div>
+    <div class="ref"><span class="lbl">Referencia personal 2</span><div class="f"><label class="lbl" for="refp2">Nombre y apellido</label><input class="b" id="refp2"></div><div class="f"><label class="lbl" for="refp2tel">Teléfono</label><input class="b" id="refp2tel" inputmode="tel"></div></div>
+
+    <h3 class="sec">Datos del/a co-deudor/a</h3>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_nombre">Nombre y apellido</label><input class="b" id="cd_nombre" autocomplete="name"></div>
+      <div class="f w8"><label class="lbl" for="cd_nac">Nacionalidad</label><input class="b" id="cd_nac" placeholder="paraguaya"></div>
+      <div class="f w8"><label class="lbl" for="cd_ci">C.I. N°</label><input class="b" id="cd_ci" inputmode="numeric"></div>
+    </div>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_conyuge">Esposo/a</label><input class="b" id="cd_conyuge"></div>
+      <div class="f w12"><label class="lbl" for="cd_conyuge_ci">C.I. N°</label><input class="b" id="cd_conyuge_ci" inputmode="numeric"></div>
+    </div>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_dom">Domicilio particular</label><input class="b" id="cd_dom" autocomplete="street-address"></div>
+      <div class="f w4"><label class="lbl" for="cd_num">N°</label><input class="b" id="cd_num" inputmode="numeric"></div>
+      <div class="f w12"><label class="lbl" for="cd_barrio">Barrio</label><input class="b" id="cd_barrio"></div>
+      <div class="f w8"><label class="lbl" for="cd_tel">Teléfono</label><input class="b" id="cd_tel" inputmode="tel"></div>
+      <div class="f w8"><label class="lbl" for="cd_cel">Celular</label><input class="b" id="cd_cel" inputmode="tel"></div>
+    </div>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_act">Actividad o empleo</label><input class="b" id="cd_act"></div>
+      <div class="f w16"><label class="lbl" for="cd_emp">Empresa</label><input class="b" id="cd_emp" autocomplete="organization"></div>
+      <div class="f w12"><label class="lbl" for="cd_cargo">Cargo</label><input class="b" id="cd_cargo"></div>
+    </div>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_ub">Ubicación del trabajo</label><input class="b" id="cd_ub"></div>
+      <div class="f w8"><label class="lbl" for="cd_ubtel">Teléfono del trabajo</label><input class="b" id="cd_ubtel" inputmode="tel"></div>
+      <div class="f w12"><label class="lbl" for="cd_ing">Ingresos mensuales (Gs.)</label><input class="b" id="cd_ing" inputmode="numeric"></div>
+    </div>
+    <div class="frow">
+      <div class="f grow"><label class="lbl" for="cd_aval">Propiedad o empresa que sirva de aval</label><input class="b" id="cd_aval"></div>
+    </div>
+    <p class="sub">Referencias del/a co-deudor/a — Comerciales</p>
+    <div class="ref"><span class="lbl">Referencia comercial 1</span><div class="f"><label class="lbl" for="cdrefc1">Nombre o empresa</label><input class="b" id="cdrefc1"></div><div class="f"><label class="lbl" for="cdrefc1tel">Teléfono</label><input class="b" id="cdrefc1tel" inputmode="tel"></div></div>
+    <div class="ref"><span class="lbl">Referencia comercial 2</span><div class="f"><label class="lbl" for="cdrefc2">Nombre o empresa</label><input class="b" id="cdrefc2"></div><div class="f"><label class="lbl" for="cdrefc2tel">Teléfono</label><input class="b" id="cdrefc2tel" inputmode="tel"></div></div>
+    <p class="sub">Personales</p>
+    <div class="ref"><span class="lbl">Referencia personal 1</span><div class="f"><label class="lbl" for="cdrefp1">Nombre y apellido</label><input class="b" id="cdrefp1"></div><div class="f"><label class="lbl" for="cdrefp1tel">Teléfono</label><input class="b" id="cdrefp1tel" inputmode="tel"></div></div>
+    <div class="ref"><span class="lbl">Referencia personal 2</span><div class="f"><label class="lbl" for="cdrefp2">Nombre y apellido</label><input class="b" id="cdrefp2"></div><div class="f"><label class="lbl" for="cdrefp2tel">Teléfono</label><input class="b" id="cdrefp2tel" inputmode="tel"></div></div>
+
+    <h3 class="sec">Condiciones del alquiler</h3>
+    <div class="dinero"><span class="n">1) Un mes de alquiler adelantado</span><span class="gs">Gs.</span><input class="b" id="cond_alq" inputmode="numeric"></div>
+    <div class="dinero"><span class="n">2) Depósito de garantía</span><span class="gs">Gs.</span><input class="b" id="cond_dep" inputmode="numeric"></div>
+    <div class="dinero"><span class="n">3) 55% comisión inmobiliaria</span><span class="gs">Gs.</span><input class="b" id="cond_com" inputmode="numeric"></div>
+    <div class="dinero total"><span class="n">Total</span><span class="gs">Gs.</span><input class="b" id="cond_total" readonly tabindex="-1"></div>
+
+    <h3 class="sec">Documentación requerida</h3>
+    <p class="obs">OBSERVACIÓN: EL CO-DEUDOR DEBE SER PARAGUAYO O EMPRESA PARAGUAYA.</p>
+    <p class="sub">Locatario/a y co-deudor/a</p>
+    <ul class="doclist">
+      <li><label><input type="checkbox" id="doc1"><span>Fotocopia de Cédula de Identidad y RUC.</span></label></li>
+      <li><label><input type="checkbox" id="doc2"><span>Certificado de trabajo y/o justificativo de ingresos (3 últimos IVA).</span></label></li>
+    </ul>
+    <p class="sub">Si es una sociedad</p>
+    <ul class="doclist">
+      <li><label><input type="checkbox" id="doc3"><span>Fotocopia de Constitución de Sociedad o Estatutos Sociales, con las últimas modificaciones.</span></label></li>
+      <li><label><input type="checkbox" id="doc4"><span>Fotocopia de RUC de la empresa.</span></label></li>
+      <li><label><input type="checkbox" id="doc5"><span>Fotocopia del Acta de Asamblea donde designa a los firmantes.</span></label></li>
+      <li><label><input type="checkbox" id="doc6"><span>Fotocopia de C.I. de los firmantes.</span></label></li>
+      <li><label><input type="checkbox" id="doc7"><span>Fotocopia de los tres últimos pagos de IVA.</span></label></li>
+      <li><label><input type="checkbox" id="doc8"><span>CCT. Certificado de Cumplimiento Tributario.</span></label></li>
+    </ul>
+
+    <div class="dj" id="dj">
+      <h4>Declaración jurada</h4>
+      <p>En nuestro carácter de Solicitante y Co-Deudor, declaramos a la empresa CENTURY 21 que todos los datos proporcionados en esta solicitud son verdaderos.</p>
+      <label class="ck"><input type="checkbox" id="dj_ok"><span>Declaramos y aceptamos lo anterior.</span></label>
+    </div>
+
+    <div class="dj" id="au">
+      <h4>Autorización</h4>
+      <p>En nuestro carácter de Solicitante y Co-Deudor, autorizamos suficientemente a la empresa CENTURY 21 NOVA, según el Art. 917 del Código Civil Paraguayo y la Ley 1682/01, para que por cuenta propia o a través de terceros pueda recabar información de carácter patrimonial o acerca del cumplimiento de nuestras obligaciones comerciales, ya sea para su verificación o confirmación. Asimismo, declaramos que todos los datos proporcionados en esta solicitud son verdaderos.</p>
+      <label class="ck"><input type="checkbox" id="au_ok"><span>Autorizamos y aceptamos lo anterior.</span></label>
+    </div>
+
+    <div class="sign">
+      <div class="sgn">
+        <canvas class="pad" id="pad1" width="640" height="300" aria-label="Firma del solicitante"></canvas>
+        <button type="button" class="lnk" id="clear1">Borrar firma</button>
+        <div class="cap">Solicitante<small id="cap1">—</small></div>
+      </div>
+      <div class="sgn">
+        <canvas class="pad" id="pad2" width="640" height="300" aria-label="Firma del co-deudor"></canvas>
+        <button type="button" class="lnk" id="clear2">Borrar firma</button>
+        <div class="cap">Co-deudor<small id="cap2">—</small></div>
+      </div>
+    </div>
+  </article>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="go">
+    <button class="btn primary" type="button" id="print">Imprimir / Guardar PDF</button>
+    <button class="btn ghost" type="button" id="wipe">Limpiar datos</button>
+  </div>
+  </form>
+
+  <p class="foot">Los datos se guardan automáticamente solo en este dispositivo y navegador. Nada se envía a internet. Para obtener el PDF, presione Imprimir y elija "Guardar como PDF" en el diálogo de impresión.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'c21nova-solicitud-alquiler';
+
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+  var hoy = new Date();
+  $('fecha').value = hoy.getDate() + ' de ' + MESES[hoy.getMonth()] + ' de ' + hoy.getFullYear();
+
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function digits(s) { return s.replace(/\D/g, ''); }
+  function money(el) { var n = parseInt(digits(el.value), 10) || 0; el.value = n ? fmt(n) : ''; return n; }
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input[id], textarea[id]'));
+  var checks = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var radios = Array.prototype.slice.call(document.querySelectorAll('input[type=radio]'));
+
+  var comTouched = false;
+  $('cond_com').addEventListener('input', function () { comTouched = this.value !== ''; });
+  function recalc() {
+    var p = parseInt(digits($('in_precio').value), 10) || 0;
+    if (!comTouched && p) $('cond_com').value = fmt(Math.round(p * 0.55));
+    var t = money($('cond_alq')) + money($('cond_dep')) + money($('cond_com'));
+    $('cond_total').value = t ? fmt(t) : '';
+    save();
+  }
+  ['cond_alq', 'cond_dep', 'cond_com', 'in_precio'].forEach(function (id) { $(id).addEventListener('input', recalc); });
+
+  function cap1() {
+    var v = document.querySelector('input[name=tipop]:checked').value === 'juridica' ? $('pj_rep').value : $('pf_nombre').value;
+    $('cap1').textContent = v.trim() || '—';
+    $('cap2').textContent = $('cd_nombre').value.trim() || '—';
+  }
+  ['pf_nombre', 'pj_rep', 'cd_nombre'].forEach(function (id) { $(id).addEventListener('input', cap1); });
+
+  function toggleTipo() {
+    var jur = document.querySelector('input[name=tipop]:checked').value === 'juridica';
+    $('pjuridica').hidden = !jur;
+    $('pfisica').hidden = jur;
+    cap1(); save();
+  }
+  radios.forEach(function (r) { r.addEventListener('change', toggleTipo); });
+
+  function bindPad(pad) {
+    var g = pad.getContext('2d'), drawing = false, last = null;
+    g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#111';
+    function pt(ev) { var r = pad.getBoundingClientRect(); return { x: (ev.clientX - r.left) * pad.width / r.width, y: (ev.clientY - r.top) * pad.height / r.height }; }
+    pad.addEventListener('pointerdown', function (ev) {
+      drawing = true; last = pt(ev); pad.setPointerCapture(ev.pointerId);
+      g.beginPath(); g.arc(last.x, last.y, 2, 0, 6.3); g.fillStyle = '#111'; g.fill();
+      pad.classList.remove('padbad'); ev.preventDefault();
+    });
+    pad.addEventListener('pointermove', function (ev) { if (!drawing) return; var p = pt(ev); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); last = p; ev.preventDefault(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { pad.addEventListener(n, function () { drawing = false; save(); }); });
+    return { clear: function () { g.clearRect(0, 0, pad.width, pad.height); } };
+  }
+  var p1 = bindPad($('pad1')), p2 = bindPad($('pad2'));
+  $('clear1').addEventListener('click', function () { p1.clear(); });
+  $('clear2').addEventListener('click', function () { p2.clear(); });
+
+  function save() {
+    var d = { v: {}, c: {}, r: {}, pads: [$('pad1').toDataURL(), $('pad2').toDataURL()] };
+    inputs.forEach(function (i) { d.v[i.id] = i.value; });
+    checks.forEach(function (i) { d.c[i.id] = i.checked; });
+    var sel = document.querySelector('input[name=tipop]:checked');
+    if (sel) d.r.tipop = sel.value;
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved) {
+    inputs.forEach(function (i) { if (saved.v[i.id]) i.value = saved.v[i.id]; });
+    checks.forEach(function (i) { if (saved.c[i.id]) i.checked = true; });
+    if (saved.r && saved.r.tipop) {
+      var r = document.querySelector('input[name=tipop][value="' + saved.r.tipop + '"]');
+      if (r) r.checked = true;
+    }
+    if (saved.pads) {
+      [['pad1', saved.pads[0]], ['pad2', saved.pads[1]]].forEach(function (pair) {
+        if (!pair[1]) return;
+        var img = new Image();
+        img.onload = function () { $(pair[0]).getContext('2d').drawImage(img, 0, 0); };
+        img.src = pair[1];
+      });
+    }
+  }
+  toggleTipo(); recalc(); cap1();
+
+  inputs.forEach(function (i) {
+    if (i.readOnly) return;
+    i.addEventListener('input', function () { if (i.inputmode === 'numeric') i.value = digits(i.value); save(); });
+    i.addEventListener('blur', function () { if (i.id.indexOf('ing') > -1 || i.id.indexOf('cond') > -1 || i.id === 'in_precio') { money(i); save(); } });
+  });
+  checks.forEach(function (i) { i.addEventListener('change', save); });
+  $('fecha').addEventListener('input', save);
+
+  $('wipe').addEventListener('click', function () {
+    if (!confirm('¿Borrar todos los datos cargados en este dispositivo?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  $('print').addEventListener('click', function () {
+    var jur = document.querySelector('input[name=tipop]:checked').value === 'juridica';
+    var req = ['in_tipo', 'in_dir'].concat(jur ? ['pj_rz', 'pj_rep'] : ['pf_nombre', 'pf_ci']).concat(['cd_nombre', 'cd_ci']);
+    var faltan = [];
+    req.forEach(function (id) {
+      var el = $(id);
+      var bad = !el.value.trim();
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) faltan.push(el);
+    });
+    var okDJ = $('dj_ok').checked, okAU = $('au_ok').checked;
+    $('dj').classList.toggle('bad', !okDJ);
+    $('au').classList.toggle('bad', !okAU);
+    var err = $('err');
+    if (!okDJ || !okAU) {
+      err.textContent = 'Marque la declaración jurada y la autorización antes de imprimir.';
+      (!okDJ ? $('dj') : $('au')).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.textContent = faltan.length ? 'Faltan datos marcados en rojo. Puede imprimir igual y completarlos a mano.' : '';
+    save();
+    try { window.print(); } catch (e) { err.textContent = 'No se pudo abrir la impresión en este navegador.'; }
+  });
+})();
+</script>
+</body>
+</html>
