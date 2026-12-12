@@ -4,116 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solicitud de Alquiler | Century 21 Nova</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap">
 <style>
 :root {
-  --ink: #111; --paper: #fbfaf7; --gold: #beaf87; --gold-deep: #6f5a1c; --soft: #5b5850; --err: #b3261e;
-  --cond: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --body: "Barlow", Arial, Helvetica, sans-serif;
-  --legal: Georgia, "Times New Roman", serif;
+  --bg: #f3f1ec;
+  --dark: #1a2418;
+  --overlay: #121a11;
+  --olive: #6f8039;
+  --lime: #a9c04f;
+  --sand: #c7bfae;
+  --light: #f3f1ec;
+  --err: #b3261e;
+
+  --ink-rgb: 26,36,24;
+  --paper-rgb: 243,241,236;
+  --dark-60: rgba(26,36,24,.6);
+  --dark-40: rgba(26,36,24,.4);
+  --dark-20: rgba(26,36,24,.2);
+  --dark-10: rgba(26,36,24,.102);
+  --light-60: rgba(243,241,236,.6);
+  --light-40: rgba(243,241,236,.4);
+  --light-20: rgba(243,241,236,.2);
+  --light-10: rgba(243,241,236,.102);
+
+  --font-display: "Fraunces", Garamond, "Times New Roman", serif;
+  --font-body: "Inter", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --expoOut: cubic-bezier(.16,1,.3,1);
+  --radius: 3px;
+  --media-radius: 14px;
+  --lift: 0 54px 88px -48px rgba(26,36,24,.55), 0 10px 26px -16px rgba(26,36,24,.18);
+  --edge-dark: inset 0 0 0 1px rgba(26,36,24,.07);
+  --gut: clamp(20px, 4vw, 64px);
   color-scheme: light;
 }
-* { box-sizing: border-box; }
-html { background: var(--ink); }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
-.top { background: var(--ink); color: var(--gold); padding: 18px max(16px, env(safe-area-inset-left, 0px)) 16px; }
-.top div { max-width: 820px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.top b { font-family: var(--cond); font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
-.top span { font-family: var(--cond); font-weight: 500; font-size: 20px; letter-spacing: .3em; text-transform: uppercase; color: #fff; }
-.wrap { max-width: 820px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.intro { border-left: 8px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 26px; }
-.intro h1 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 7vw, 44px); line-height: 1; margin: 0 0 10px; }
-.intro p { margin: 0; color: var(--soft); max-width: 62ch; }
-.intro mark { background: #f1ecdd; color: var(--ink); padding: 0 4px; }
-.contract { background: #fff; border: 2px solid var(--ink); padding: clamp(18px, 5vw, 44px); font-family: var(--legal); font-size: 16px; line-height: 1.6; }
-.contract > h2 { font-family: var(--cond); font-weight: 700; font-size: clamp(22px, 5vw, 28px); letter-spacing: .04em; text-align: center; text-transform: uppercase; margin: 0 0 4px; line-height: 1.15; }
-.fmeta { text-align: center; color: var(--soft); font-family: var(--body); font-size: 15px; margin: 0 0 22px; }
-.fmeta input { width: 9em; text-align: center; }
-h3.sec { font-family: var(--cond); font-weight: 700; font-size: 21px; letter-spacing: .1em; text-transform: uppercase; margin: 26px 0 12px; padding: 6px 0 6px 12px; border-left: 6px solid var(--gold); background: #f6f1e2; break-after: avoid; }
-.frow { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 0 0 10px; break-inside: avoid; }
+*,*::before,*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--dark);
+  font-family: var(--font-body); font-size: 16px; font-weight: 300; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 200;
+  pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+input, button { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+
+.top { background: var(--overlay); color: var(--light); padding: 26px var(--gut); }
+.top div { max-width: 820px; margin: 0 auto; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.top b { font-family: var(--font-display); font-weight: 300; font-style: italic; font-size: 27px; letter-spacing: -.01em; line-height: 1; }
+.top span { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--sand); }
+
+.wrap { max-width: 820px; margin: 0 auto; padding-block: clamp(36px,6vw,72px) 64px; padding-inline: var(--gut); }
+.intro { margin: 0 0 clamp(28px,5vw,48px); }
+.intro .eyebrow, .eyebrow {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 400;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--dark-40); margin: 0 0 16px;
+}
+.intro h1 {
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(34px, 6.4vw, 64px); line-height: 1.04;
+  letter-spacing: -.025em; margin: 0 0 14px;
+}
+.intro h1 em { font-style: italic; color: var(--olive); }
+.intro p { margin: 0; color: var(--dark-60); max-width: 58ch; font-size: 16.5px; }
+.intro b { font-weight: 500; color: var(--dark); }
+
+.sheet {
+  background: #fff; border-radius: var(--media-radius);
+  box-shadow: var(--lift), var(--edge-dark);
+  padding: clamp(22px, 5vw, 52px);
+  font-size: 15.5px; line-height: 1.6;
+}
+.sheet > h2 {
+  font-family: var(--font-display); font-weight: 300; text-align: center;
+  font-size: clamp(26px, 5vw, 40px); letter-spacing: -.02em;
+  margin: 0 0 6px; line-height: 1.1;
+}
+.sheet > h2 em { font-style: italic; color: var(--olive); }
+.fmeta { text-align: center; color: var(--dark-40); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; margin: 0 0 28px; }
+.fmeta input { width: 12em; text-align: center; }
+
+h3.sec {
+  display: flex; align-items: baseline; gap: 12px;
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(22px, 3.4vw, 28px); letter-spacing: -.02em;
+  margin: 38px 0 18px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--dark-10);
+  break-after: avoid;
+}
+h3.sec .n { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .2em; color: var(--sand); }
+
+.frow { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin: 0 0 6px; break-inside: avoid; }
 .f { display: flex; flex-direction: column; min-width: 0; }
 .f.grow { flex: 1 1 220px; }
-.lbl { font-family: var(--cond); font-weight: 600; letter-spacing: .08em; font-size: 14px; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
-input.b, textarea.b { font: inherit; font-family: var(--body); font-weight: 500; font-size: 15.5px; color: var(--gold-deep); background: #f6f1e2; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 3px 5px; width: 100%; min-width: 0; }
-input.b::placeholder, textarea.b::placeholder { color: #a79f86; font-weight: 400; }
-input.b:focus, textarea.b:focus { outline: 0; background: #ebe2c2; box-shadow: 0 3px 0 var(--gold); }
-input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe9e7; }
-input.b:read-only { color: var(--ink); font-weight: 600; background: #f1ecdd; }
+.lbl {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--dark-40); margin-bottom: 1px;
+}
+input.b, textarea.b {
+  font-family: var(--font-body); font-weight: 400; font-size: 15.5px;
+  color: var(--dark); background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--dark-20); border-radius: 0;
+  padding: 5px 2px; width: 100%; min-width: 0; outline: none;
+  transition: border-color .3s var(--expoOut);
+}
+input.b::placeholder, textarea.b::placeholder { color: var(--dark-20); font-weight: 300; }
+input.b:focus, textarea.b:focus { border-color: var(--olive); }
+input.b[aria-invalid="true"] { border-bottom-color: var(--err); }
+input.b:read-only { color: var(--dark); font-weight: 500; border-bottom-style: solid; }
 .w4 { width: 5.5em; } .w8 { width: 10em; } .w12 { width: 14em; } .w16 { width: 18em; } .w24 { width: 26em; }
 .wf { flex: 1 1 200px; }
-.sub { font-family: var(--cond); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 16px; margin: 14px 0 8px; color: var(--ink); break-after: avoid; }
-.pillrow { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
-.pillrow label { font-family: var(--cond); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 16px; border: 2px solid var(--ink); padding: 6px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
-.pillrow input { accent-color: #111; width: 17px; height: 17px; margin: 0; }
-.pillrow label:has(input:checked) { background: var(--ink); color: var(--gold); }
-.ref { display: grid; grid-template-columns: 1fr minmax(140px, 200px); gap: 6px 14px; margin: 0 0 10px; break-inside: avoid; }
+
+.sub {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--olive); margin: 18px 0 10px; break-after: avoid;
+}
+.pillrow { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
+.pill { display: inline-flex; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pill span {
+  padding: 11px 20px; border-radius: 100px;
+  border: 1px solid var(--dark-20); color: var(--dark-60);
+  font-size: 14px; line-height: 1.2;
+  transition: border-color .35s var(--expoOut), color .35s var(--expoOut), background .35s var(--expoOut), transform .35s var(--expoOut);
+}
+.pill:hover span { border-color: var(--dark-40); color: var(--dark); }
+.pill input:checked + span {
+  background: var(--dark); color: var(--light); border-color: var(--dark);
+  transform: translateY(-1px);
+}
+.pill input:focus-visible + span { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+.ref { display: grid; grid-template-columns: 1fr minmax(140px, 200px); gap: 4px 14px; margin: 0 0 12px; break-inside: avoid; }
 .ref .lbl { grid-column: 1 / -1; }
-.dinero { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; break-inside: avoid; }
-.dinero .n { font-family: var(--cond); font-weight: 600; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; flex: 1; }
-.dinero .gs { font-family: var(--cond); font-weight: 700; font-size: 16px; }
-.dinero input { width: 15em; }
-.total { border-top: 2px solid var(--ink); margin-top: 10px; padding-top: 10px; }
-.total .n { font-weight: 700; font-size: 18px; }
-.total input { font-weight: 700; }
-.obs { border: 2px solid var(--ink); background: #fbf8ee; padding: 12px 14px; font-family: var(--body); font-weight: 600; font-size: 15px; margin: 0 0 14px; }
-.doclist { margin: 0 0 16px; padding: 0; list-style: none; break-inside: avoid; }
+
+.dinero { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; break-inside: avoid; }
+.dinero .n { font-size: 15px; color: var(--dark); flex: 1; font-weight: 400; }
+.dinero .n b { font-family: var(--font-mono); font-weight: 400; color: var(--sand); margin-right: 8px; font-size: 12px; }
+.dinero .gs { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--dark-40); }
+.dinero input { width: 15em; text-align: right; }
+.total { border-top: 1.5px solid var(--dark); margin-top: 14px; padding-top: 12px; }
+.total .n { font-family: var(--font-display); font-size: 19px; font-weight: 400; }
+.total input { font-family: var(--font-display); font-size: 19px; }
+
+.obs {
+  border: 1px solid var(--dark-20); border-left: 3px solid var(--sand);
+  background: rgba(26,36,24,.028); border-radius: var(--radius);
+  padding: 14px 16px; font-weight: 400; font-size: 14px; margin: 0 0 16px;
+  break-inside: avoid;
+}
+.doclist { margin: 0 0 18px; padding: 0; list-style: none; break-inside: avoid; }
 .doclist li { margin: 0; }
-.doclist .lbl { margin-bottom: 0; }
-.doclist label { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); font-size: 15.5px; padding: 6px 0; cursor: pointer; }
-.doclist input[type=checkbox] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #111; flex: none; }
-.dj { margin-top: 22px; border: 2px solid var(--ink); padding: 16px 18px 14px; background: #fbf8ee; font-family: var(--legal); break-inside: avoid; }
-.dj h4 { font-family: var(--cond); font-size: 19px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
-.dj p { margin: 0 0 10px; }
-.dj label.ck { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); font-weight: 600; font-size: 16px; cursor: pointer; margin: 0; }
-.dj input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #111; flex: none; }
+.doclist label, .dj label.ck { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 7px 0; margin: 0; }
+.doclist .txt, .dj .txt { font-size: 14.5px; color: var(--dark-60); }
+.ck input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ck .box {
+  flex: none; width: 18px; height: 18px; margin-top: 2px;
+  border: 1.5px solid var(--dark-20); border-radius: 5px;
+  display: grid; place-items: center;
+  transition: border-color .3s var(--expoOut), background .3s var(--expoOut);
+}
+.ck .box::after {
+  content: ""; width: 8px; height: 8px; border-radius: 2px;
+  background: var(--olive); opacity: 0; transform: scale(.4);
+  transition: opacity .3s var(--expoOut), transform .3s var(--expoOut);
+}
+.ck:hover .box { border-color: var(--dark-40); }
+.ck input:checked + .box { border-color: var(--olive); }
+.ck input:checked + .box::after { opacity: 1; transform: scale(1); }
+.ck input:checked ~ .txt { color: var(--dark); }
+.ck input:focus-visible + .box { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+.dj {
+  margin-top: 26px; border: 1px solid var(--dark-20); border-radius: var(--radius);
+  padding: 18px 20px 14px; background: rgba(26,36,24,.028);
+  break-inside: avoid;
+}
+.dj h4 {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--olive); margin: 0 0 10px;
+}
+.dj p { margin: 0 0 10px; font-size: 14.5px; color: var(--dark-60); }
 .dj.bad { border-color: var(--err); }
-.sign { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: center; }
+
+.sign { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: center; }
 .sgn { display: grid; align-content: end; gap: 0; }
-.sgn .cap { border-top: 2px solid var(--ink); padding-top: 6px; line-height: 1.3; font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
-.sgn .cap small { display: block; font-family: var(--body); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--soft); font-size: 14px; }
-.sgn .pend { height: 150px; display: flex; align-items: end; justify-content: center; color: #8a8576; font-style: italic; padding-bottom: 6px; }
-canvas.pad { width: 100%; height: 150px; background: #fbf8ee; border: 1px dashed #8a8576; touch-action: none; cursor: crosshair; display: block; }
+.sgn .cap { border-top: 1.5px solid var(--dark); padding-top: 8px; line-height: 1.4; font-family: var(--font-mono); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--dark-60); }
+.sgn .cap small { display: block; font-family: var(--font-body); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--dark-40); font-size: 13px; margin-top: 2px; }
+canvas.pad {
+  width: 100%; height: 150px; display: block;
+  background: rgba(26,36,24,.028);
+  border: 1px dashed var(--dark-20); border-radius: var(--radius);
+  touch-action: none; cursor: crosshair;
+}
 canvas.pad.padbad { border-color: var(--err); border-style: solid; }
-.lnk { background: none; border: 0; color: var(--gold-deep); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; padding: 4px 0 8px; justify-self: end; }
-.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.lnk { color: var(--olive); text-decoration: underline; font-size: 13px; padding: 6px 0 10px; justify-self: end; }
+.lnk:hover { color: var(--dark); }
+
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .go .btn { flex: 1 1 240px; }
-.err { color: var(--err); font-weight: 600; font-family: var(--body); font-size: 15px; margin: 12px 0 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 28px; border-radius: 100px;
+  border: 1px solid var(--dark-20);
+  font-size: 14px; font-weight: 400; letter-spacing: .01em;
+  transition: background .5s var(--expoOut), color .5s var(--expoOut), border-color .5s var(--expoOut);
+}
+.btn:hover { background: var(--dark); color: var(--light); border-color: var(--dark); }
+.btn--solid { background: var(--dark); color: var(--light); border-color: var(--dark); }
+.btn--solid:hover { background: var(--olive); border-color: var(--olive); }
+.btn--pulse { animation: btnBreathe 3.2s ease-in-out infinite; will-change: transform, box-shadow; }
+@keyframes btnBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(111,128,57,0); }
+  50% { transform: scale(1.03); box-shadow: 0 0 26px 2px rgba(111,128,57,.45); }
+}
+.btn--pulse:hover, .btn--pulse:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .btn--pulse { animation: none; } }
+.btn:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+
+.err { color: var(--err); font-weight: 400; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; margin: 14px 0 0; }
 .err:empty { display: none; }
-.btn { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 0; padding: 14px 22px; border: 2px solid var(--ink); text-decoration: none; text-align: center; display: inline-block; line-height: 1.1; background: transparent; color: var(--ink); }
-.btn.primary { background: var(--ink); color: var(--gold); }
-.btn.primary:hover { background: var(--gold); color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: #fff; }
-.btn:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
-.foot { color: var(--soft); font-size: 14px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.foot {
+  color: var(--dark-40); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.9;
+  letter-spacing: .05em; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--dark-10);
+}
 [hidden] { display: none !important; }
+
 @media (max-width: 640px) {
   .sign, .ref { grid-template-columns: 1fr; }
   .ref .f:last-child { grid-column: 1; }
   .w24, .w16, .w12 { width: 100%; }
   .dinero { flex-wrap: wrap; }
+  .dinero input { width: 100%; flex: 1 1 160px; }
 }
+
 @media print {
   @page { size: letter; margin: 12mm; }
-  html, body { background: #fff; }
-  .top, .intro, .go, .foot, .err, .pillrow, .lnk { display: none !important; }
+  body { background: #fff; color: #000; }
+  body::after, .top, .intro, .go, .foot, .err, .pillrow, .lnk { display: none !important; }
   .wrap { padding: 0; max-width: none; }
-  .contract { border: 0; padding: 0; font-size: 11.5pt; line-height: 1.5; }
-  .fmeta { margin-bottom: 10px; }
-  h3.sec { background: transparent; padding-left: 0; margin: 14px 0 8px; font-size: 14pt; }
+  .sheet { box-shadow: none; border-radius: 0; padding: 0; font-size: 11.5pt; line-height: 1.5; }
+  .fmeta { margin-bottom: 10px; color: #000; }
+  h3.sec { border-bottom: 1px solid #000; margin: 14px 0 10px; padding-bottom: 6px; font-size: 14.5pt; break-after: avoid; }
+  h3.sec .n { color: #000; }
+  .lbl { color: #333; font-size: 8.5pt; }
   input.b, textarea.b { background: transparent; color: #000; border-bottom: 1px solid #000; font-size: 11.5pt; padding: 1px 2px; }
+  input.b:focus, textarea.b:focus { border-bottom-color: #000; }
   input.b::placeholder, textarea.b::placeholder { color: transparent; }
-  input.b:read-only { background: transparent; color: #000; font-weight: 700; }
-  input.b[aria-invalid="true"] { background: transparent; color: #000; border-bottom-color: #000; }
-  .dinero.total input { border-top: 0; }
+  input.b[aria-invalid="true"] { border-bottom-color: #000; }
   input.b:read-only { color: #000; font-weight: 700; }
-  .lbl { color: #333; font-size: 9.5pt; }
-  .dj { border: 1px solid #000; background: transparent; padding: 10px 12px; }
+  .sub { color: #000; font-size: 10pt; margin: 12px 0 8px; }
+  .dinero .n, .dinero .gs { color: #000; }
+  .dinero .n b { color: #000; }
+  .dinero.total input { border-bottom: 0; font-weight: 700; }
+  .total { border-top: 1.5px solid #000; }
+  .obs { border: 1px solid #000; border-left: 3px solid #000; background: transparent; }
+  .dj { border: 1px solid #000; background: transparent; padding: 10px 12px 8px; }
   .dj.bad { border-color: #000; }
-  canvas.pad { border: 0; border-bottom: 1px solid #000; background: transparent; }
-  .doclist label { padding: 2px 0; }
-  .doclist input[type=checkbox], .dj input[type=checkbox] { width: 13px; height: 13px; }
-  .frow, .ref, .dinero, .dj, .sign, .doclist { break-inside: avoid; }
-  h3.sec { break-after: avoid; }
+  .dj h4 { color: #000; }
+  .dj p, .doclist .txt, .dj .txt { color: #000; }
+  .ck .box { border-color: #000; border-radius: 3px; }
+  .ck .box::after { background: #000; }
+  canvas.pad { border: 0; border-bottom: 1px solid #000; background: transparent; border-radius: 0; }
+  .doclist label, .dj label.ck { padding: 2px 0; }
+  .doclist .txt, .dj .txt { font-size: 11pt; }
+  .dj p { font-size: 11pt; }
+  .frow, .ref, .dinero, .dj, .sign, .doclist, .obs { break-inside: avoid; }
 }
 </style>
 </head>
@@ -122,16 +286,17 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
 
 <main class="wrap">
   <section class="intro">
-    <h1>Solicitud de alquiler</h1>
-    <p>Complete los <mark>campos</mark>, firme en pantalla al final y presione <b>Imprimir / Guardar PDF</b>. En el diálogo de impresión elija <b>Guardar como PDF</b>. Los datos se guardan automáticamente en este dispositivo.</p>
+    <p class="eyebrow">Century 21 Nova — Formulario oficial</p>
+    <h1>Solicitud de <em>alquiler</em></h1>
+    <p>Complete los campos, firme en pantalla al final y presione <b>Imprimir / Guardar PDF</b>. En el diálogo de impresión elija <b>Guardar como PDF</b>. Los datos se guardan automáticamente en este dispositivo.</p>
   </section>
 
   <form id="f" novalidate autocomplete="on">
-  <article class="contract" id="doc">
-    <h2>Solicitud de alquiler</h2>
-    <p class="fmeta">Fecha: <input class="b" id="fecha" aria-label="Fecha de la solicitud" autocomplete="off"></p>
+  <article class="sheet" id="doc">
+    <h2>Solicitud de <em>alquiler</em></h2>
+    <p class="fmeta">Fecha — <input class="b" id="fecha" aria-label="Fecha de la solicitud" autocomplete="off"></p>
 
-    <h3 class="sec">Inmueble</h3>
+    <h3 class="sec"><span class="n">01</span> Inmueble</h3>
     <div class="frow">
       <div class="f w12"><label class="lbl" for="in_tipo">Tipo de propiedad</label><input class="b" id="in_tipo" placeholder="casa, depto, local…" autocomplete="off"></div>
       <div class="f w12"><label class="lbl" for="in_destino">Destino</label><input class="b" id="in_destino" placeholder="vivienda, comercial…" autocomplete="off"></div>
@@ -140,10 +305,10 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
       <div class="f w12"><label class="lbl" for="in_precio">Precio mensual (Gs.)</label><input class="b" id="in_precio" inputmode="numeric" placeholder="0"></div>
     </div>
 
-    <h3 class="sec">Datos del/a locatario/a</h3>
+    <h3 class="sec"><span class="n">02</span> Datos del/a locatario/a</h3>
     <div class="pillrow" role="radiogroup" aria-label="Tipo de persona">
-      <label><input type="radio" name="tipop" value="fisica" checked> Persona física</label>
-      <label><input type="radio" name="tipop" value="juridica"> Persona jurídica</label>
+      <label class="pill"><input type="radio" name="tipop" value="fisica" checked><span>Persona física</span></label>
+      <label class="pill"><input type="radio" name="tipop" value="juridica"><span>Persona jurídica</span></label>
     </div>
 
     <div id="pfisica">
@@ -203,7 +368,7 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
       </div>
     </div>
 
-    <h3 class="sec">Referencias del/a locatario/a</h3>
+    <h3 class="sec"><span class="n">03</span> Referencias del/a locatario/a</h3>
     <p class="sub">Comerciales</p>
     <div class="ref"><span class="lbl">Referencia comercial 1</span><div class="f"><label class="lbl" for="refc1">Nombre o empresa</label><input class="b" id="refc1"></div><div class="f"><label class="lbl" for="refc1tel">Teléfono</label><input class="b" id="refc1tel" inputmode="tel"></div></div>
     <div class="ref"><span class="lbl">Referencia comercial 2</span><div class="f"><label class="lbl" for="refc2">Nombre o empresa</label><input class="b" id="refc2"></div><div class="f"><label class="lbl" for="refc2tel">Teléfono</label><input class="b" id="refc2tel" inputmode="tel"></div></div>
@@ -211,7 +376,7 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
     <div class="ref"><span class="lbl">Referencia personal 1</span><div class="f"><label class="lbl" for="refp1">Nombre y apellido</label><input class="b" id="refp1"></div><div class="f"><label class="lbl" for="refp1tel">Teléfono</label><input class="b" id="refp1tel" inputmode="tel"></div></div>
     <div class="ref"><span class="lbl">Referencia personal 2</span><div class="f"><label class="lbl" for="refp2">Nombre y apellido</label><input class="b" id="refp2"></div><div class="f"><label class="lbl" for="refp2tel">Teléfono</label><input class="b" id="refp2tel" inputmode="tel"></div></div>
 
-    <h3 class="sec">Datos del/a co-deudor/a</h3>
+    <h3 class="sec"><span class="n">04</span> Datos del/a co-deudor/a</h3>
     <div class="frow">
       <div class="f grow"><label class="lbl" for="cd_nombre">Nombre y apellido</label><input class="b" id="cd_nombre" autocomplete="name"></div>
       <div class="f w8"><label class="lbl" for="cd_nac">Nacionalidad</label><input class="b" id="cd_nac" placeholder="paraguaya"></div>
@@ -248,39 +413,39 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
     <div class="ref"><span class="lbl">Referencia personal 1</span><div class="f"><label class="lbl" for="cdrefp1">Nombre y apellido</label><input class="b" id="cdrefp1"></div><div class="f"><label class="lbl" for="cdrefp1tel">Teléfono</label><input class="b" id="cdrefp1tel" inputmode="tel"></div></div>
     <div class="ref"><span class="lbl">Referencia personal 2</span><div class="f"><label class="lbl" for="cdrefp2">Nombre y apellido</label><input class="b" id="cdrefp2"></div><div class="f"><label class="lbl" for="cdrefp2tel">Teléfono</label><input class="b" id="cdrefp2tel" inputmode="tel"></div></div>
 
-    <h3 class="sec">Condiciones del alquiler</h3>
-    <div class="dinero"><span class="n">1) Un mes de alquiler adelantado</span><span class="gs">Gs.</span><input class="b" id="cond_alq" inputmode="numeric"></div>
-    <div class="dinero"><span class="n">2) Depósito de garantía</span><span class="gs">Gs.</span><input class="b" id="cond_dep" inputmode="numeric"></div>
-    <div class="dinero"><span class="n">3) 55% comisión inmobiliaria</span><span class="gs">Gs.</span><input class="b" id="cond_com" inputmode="numeric"></div>
+    <h3 class="sec"><span class="n">05</span> Condiciones del alquiler</h3>
+    <div class="dinero"><span class="n"><b>1)</b> Un mes de alquiler adelantado</span><span class="gs">Gs.</span><input class="b" id="cond_alq" inputmode="numeric"></div>
+    <div class="dinero"><span class="n"><b>2)</b> Depósito de garantía</span><span class="gs">Gs.</span><input class="b" id="cond_dep" inputmode="numeric"></div>
+    <div class="dinero"><span class="n"><b>3)</b> 55% comisión inmobiliaria</span><span class="gs">Gs.</span><input class="b" id="cond_com" inputmode="numeric"></div>
     <div class="dinero total"><span class="n">Total</span><span class="gs">Gs.</span><input class="b" id="cond_total" readonly tabindex="-1"></div>
 
-    <h3 class="sec">Documentación requerida</h3>
+    <h3 class="sec"><span class="n">06</span> Documentación requerida</h3>
     <p class="obs">OBSERVACIÓN: EL CO-DEUDOR DEBE SER PARAGUAYO O EMPRESA PARAGUAYA.</p>
     <p class="sub">Locatario/a y co-deudor/a</p>
     <ul class="doclist">
-      <li><label><input type="checkbox" id="doc1"><span>Fotocopia de Cédula de Identidad y RUC.</span></label></li>
-      <li><label><input type="checkbox" id="doc2"><span>Certificado de trabajo y/o justificativo de ingresos (3 últimos IVA).</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc1"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia de Cédula de Identidad y RUC.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc2"><span class="box" aria-hidden="true"></span><span class="txt">Certificado de trabajo y/o justificativo de ingresos (3 últimos IVA).</span></label></li>
     </ul>
     <p class="sub">Si es una sociedad</p>
     <ul class="doclist">
-      <li><label><input type="checkbox" id="doc3"><span>Fotocopia de Constitución de Sociedad o Estatutos Sociales, con las últimas modificaciones.</span></label></li>
-      <li><label><input type="checkbox" id="doc4"><span>Fotocopia de RUC de la empresa.</span></label></li>
-      <li><label><input type="checkbox" id="doc5"><span>Fotocopia del Acta de Asamblea donde designa a los firmantes.</span></label></li>
-      <li><label><input type="checkbox" id="doc6"><span>Fotocopia de C.I. de los firmantes.</span></label></li>
-      <li><label><input type="checkbox" id="doc7"><span>Fotocopia de los tres últimos pagos de IVA.</span></label></li>
-      <li><label><input type="checkbox" id="doc8"><span>CCT. Certificado de Cumplimiento Tributario.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc3"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia de Constitución de Sociedad o Estatutos Sociales, con las últimas modificaciones.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc4"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia de RUC de la empresa.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc5"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia del Acta de Asamblea donde designa a los firmantes.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc6"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia de C.I. de los firmantes.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc7"><span class="box" aria-hidden="true"></span><span class="txt">Fotocopia de los tres últimos pagos de IVA.</span></label></li>
+      <li><label class="ck"><input type="checkbox" id="doc8"><span class="box" aria-hidden="true"></span><span class="txt">CCT. Certificado de Cumplimiento Tributario.</span></label></li>
     </ul>
 
     <div class="dj" id="dj">
       <h4>Declaración jurada</h4>
       <p>En nuestro carácter de Solicitante y Co-Deudor, declaramos a la empresa CENTURY 21 que todos los datos proporcionados en esta solicitud son verdaderos.</p>
-      <label class="ck"><input type="checkbox" id="dj_ok"><span>Declaramos y aceptamos lo anterior.</span></label>
+      <label class="ck"><input type="checkbox" id="dj_ok"><span class="box" aria-hidden="true"></span><span class="txt">Declaramos y aceptamos lo anterior.</span></label>
     </div>
 
     <div class="dj" id="au">
       <h4>Autorización</h4>
       <p>En nuestro carácter de Solicitante y Co-Deudor, autorizamos suficientemente a la empresa CENTURY 21 NOVA, según el Art. 917 del Código Civil Paraguayo y la Ley 1682/01, para que por cuenta propia o a través de terceros pueda recabar información de carácter patrimonial o acerca del cumplimiento de nuestras obligaciones comerciales, ya sea para su verificación o confirmación. Asimismo, declaramos que todos los datos proporcionados en esta solicitud son verdaderos.</p>
-      <label class="ck"><input type="checkbox" id="au_ok"><span>Autorizamos y aceptamos lo anterior.</span></label>
+      <label class="ck"><input type="checkbox" id="au_ok"><span class="box" aria-hidden="true"></span><span class="txt">Autorizamos y aceptamos lo anterior.</span></label>
     </div>
 
     <div class="sign">
@@ -299,8 +464,8 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
 
   <p class="err" id="err" role="alert"></p>
   <div class="go">
-    <button class="btn primary" type="button" id="print">Imprimir / Guardar PDF</button>
-    <button class="btn ghost" type="button" id="wipe">Limpiar datos</button>
+    <button class="btn btn--solid btn--pulse" type="button" id="print">Imprimir / Guardar PDF</button>
+    <button class="btn" type="button" id="wipe">Limpiar datos</button>
   </div>
   </form>
 
@@ -352,11 +517,11 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
 
   function bindPad(pad) {
     var g = pad.getContext('2d'), drawing = false, last = null;
-    g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#111';
+    g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#1a2418';
     function pt(ev) { var r = pad.getBoundingClientRect(); return { x: (ev.clientX - r.left) * pad.width / r.width, y: (ev.clientY - r.top) * pad.height / r.height }; }
     pad.addEventListener('pointerdown', function (ev) {
       drawing = true; last = pt(ev); pad.setPointerCapture(ev.pointerId);
-      g.beginPath(); g.arc(last.x, last.y, 2, 0, 6.3); g.fillStyle = '#111'; g.fill();
+      g.beginPath(); g.arc(last.x, last.y, 1.5, 0, 6.3); g.fillStyle = '#1a2418'; g.fill();
       pad.classList.remove('padbad'); ev.preventDefault();
     });
     pad.addEventListener('pointermove', function (ev) { if (!drawing) return; var p = pt(ev); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); last = p; ev.preventDefault(); });
@@ -431,8 +596,21 @@ canvas.pad.padbad { border-color: var(--err); border-style: solid; }
     }
     err.textContent = faltan.length ? 'Faltan datos marcados en rojo. Puede imprimir igual y completarlos a mano.' : '';
     save();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     try { window.print(); } catch (e) { err.textContent = 'No se pudo abrir la impresión en este navegador.'; }
   });
+
+  var phPend = [];
+  function stripPh() {
+    phPend = [];
+    inputs.forEach(function (i) { if (i.placeholder && !i.value.trim()) { phPend.push([i, i.placeholder]); i.placeholder = ''; } });
+  }
+  function restorePh() {
+    phPend.forEach(function (p) { p[0].placeholder = p[1]; });
+    phPend = [];
+  }
+  window.addEventListener('beforeprint', stripPh);
+  window.addEventListener('afterprint', restorePh);
 })();
 </script>
 </body>
